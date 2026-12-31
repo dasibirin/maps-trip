@@ -136,17 +136,17 @@ const DETAILS = [
   { name: "חנות הצעצועים", type: "shop", lat: 32.5010, lng: 34.9010, minZoom: 5 },
   { name: "חנות הספורט", type: "shop", lat: 31.2510, lng: 34.8010, minZoom: 5 },
 
-  // כלי שיט
-  { name: "סירת משוטים", type: "boat", lat: 32.8200, lng: 34.9500, minZoom: 3 },
-  { name: "יאכטה", type: "boat", lat: 32.1500, lng: 34.7000, minZoom: 3 },
-  { name: "סירת מנוע", type: "boat", lat: 31.8000, lng: 34.6000, minZoom: 3 },
-  { name: "סירת דיג", type: "boat", lat: 29.6000, lng: 34.8000, minZoom: 3 },
-  { name: "מפרשית", type: "boat", lat: 32.4000, lng: 34.7500, minZoom: 4 },
-  { name: "רפסודה", type: "boat", lat: 31.4000, lng: 34.5500, minZoom: 4 },
+  // כלי שיט — כולם בים (מערבית לקו החוף)
+  { name: "סירת משוטים", type: "boat", lat: 32.8200, lng: 34.9300, minZoom: 3 },
+  { name: "יאכטה", type: "boat", lat: 32.1500, lng: 34.6500, minZoom: 3 },
+  { name: "סירת מנוע", type: "boat", lat: 31.8000, lng: 34.5500, minZoom: 3 },
+  { name: "סירת דיג", type: "boat", lat: 29.6000, lng: 34.7500, minZoom: 3 },
+  { name: "מפרשית", type: "boat", lat: 32.4000, lng: 34.7000, minZoom: 4 },
+  { name: "רפסודה", type: "boat", lat: 31.4000, lng: 34.5000, minZoom: 4 },
 
-  // נמלים
-  { name: "נמל הדייגים", type: "port", lat: 32.8300, lng: 34.9700, minZoom: 3 },
-  { name: "נמל התיירות", type: "port", lat: 31.8000, lng: 34.6500, minZoom: 3 },
+  // נמלים — על קו החוף
+  { name: "נמל הדייגים", type: "port", lat: 32.8300, lng: 34.9500, minZoom: 3 },
+  { name: "נמל התיירות", type: "port", lat: 31.8000, lng: 34.6000, minZoom: 3 },
 
   // ציוני דרך
   { name: "מגדל התצפית", type: "landmark", lat: 31.7760, lng: 35.2240, minZoom: 3 },
