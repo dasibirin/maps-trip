@@ -10,7 +10,7 @@
   <header class="site-header">
     <div class="header-inner">
       <h1>מפות ורעיונות לטיולים</h1>
-      <p class="subtitle">טקסט לדוגמה</p>
+      <p class="subtitle">מסלולים, פארקים ואטרקציות על המפה</p>
     </div>
   </header>
 
@@ -19,23 +19,23 @@
     <aside class="sidebar">
       <div class="panel">
         <h2>חיפוש</h2>
-        <input id="search" type="search" placeholder="[תיאור]" aria-label="[תיאור]" />
+        <input id="search" type="search" placeholder="חיפוש לפי שם או תיאור" aria-label="חיפוש טיולים" />
 
         <h2>סוג</h2>
-        <div class="chips" id="filter-kind" role="group" aria-label="[תיאור]"></div>
+        <div class="chips" id="filter-kind" role="group" aria-label="סינון לפי סוג טיול"></div>
 
         <h2>אזור</h2>
-        <select id="filter-area" aria-label="[תיאור]">
+        <select id="filter-area" aria-label="סינון לפי אזור">
           <option value="">הכל</option>
         </select>
 
         <h2>רמת קושי</h2>
-        <select id="filter-level" aria-label="[תיאור]">
+        <select id="filter-level" aria-label="סינון לפי רמת קושי">
           <option value="">הכל</option>
         </select>
 
         <h2>משך</h2>
-        <select id="filter-duration" aria-label="[תיאור]">
+        <select id="filter-duration" aria-label="סינון לפי משך">
           <option value="">הכל</option>
         </select>
 
@@ -45,14 +45,14 @@
       <div class="panel">
         <h2>רשימת טיולים <span id="count" class="count"></span></h2>
         <ul id="trip-list" class="trip-list"></ul>
-        <p id="empty-state" class="empty-state" hidden>טקסט לדוגמה</p>
+        <p id="empty-state" class="empty-state" hidden>לא נמצאו טיולים מתאימים</p>
       </div>
     </aside>
 
     <!-- אזור המפה והפרטים -->
     <section class="content">
       <div class="map-wrap">
-        <svg id="map" viewBox="0 0 800 500" role="img" aria-label="[תיאור]">
+        <svg id="map" viewBox="0 0 800 500" role="img" aria-label="מפת טיולים">
           <defs>
             <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
               <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e3e8ef" stroke-width="1" />
@@ -121,9 +121,15 @@
         </div>
 
         <div class="map-legend">
-          <span><i class="dot" style="background:#2f6f4e"></i>טקסט לדוגמה</span>
-          <span><i class="line"></i>טקסט לדוגמה</span>
-          <span><i class="dot" style="background:#dcecf7"></i>טקסט לדוגמה</span>
+          <span><i class="dot" style="background:#2f6f4e"></i>נקודת מסלול</span>
+          <span><i class="line"></i>מסלול</span>
+          <span><i class="dot" style="background:#1f2a24"></i>עיר</span>
+          <span><i class="dot" style="background:#4c9a5e"></i>פארק</span>
+          <span><i class="dot" style="background:#c98a2b"></i>מתקן</span>
+          <span><i class="dot" style="background:#b04a6e"></i>חנות</span>
+          <span><i class="dot" style="background:#2b6fa8"></i>כלי שיט</span>
+          <span><i class="dot" style="background:#1b4f7a"></i>נמל</span>
+          <span><i class="dot" style="background:#7a5a2b"></i>ציון דרך</span>
         </div>
       </div>
 
@@ -151,7 +157,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>טקסט לדוגמה</p>
+    <p>מפות ורעיונות לטיולים</p>
   </footer>
 
   <script src="app.js"></script>
