@@ -117,6 +117,11 @@ const DETAILS = [
   { name: "פארק השלום", type: "park", lat: 31.6000, lng: 35.0000, minZoom: 2 },
   { name: "גן הוורדים", type: "park", lat: 32.6500, lng: 35.2500, minZoom: 3 },
   { name: "פארק האגם", type: "park", lat: 30.8500, lng: 34.9500, minZoom: 3 },
+  { name: "פארק 6", type: "park", lat: 32.4500, lng: 35.0500, minZoom: 3 },
+  { name: "פארק 7", type: "park", lat: 31.3500, lng: 35.1500, minZoom: 3 },
+  { name: "פארק 8", type: "park", lat: 30.4000, lng: 34.9000, minZoom: 3 },
+  { name: "פארק 9", type: "park", lat: 32.7500, lng: 35.4000, minZoom: 4 },
+  { name: "פארק 10", type: "park", lat: 31.1500, lng: 34.7000, minZoom: 4 },
 
   // מתקנים בגינה — ליד הפארקים, מפוזרים
   { name: "מגלשת הילדים", type: "facility", lat: 32.9380, lng: 35.1580, minZoom: 4 },
