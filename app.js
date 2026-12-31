@@ -111,30 +111,30 @@ const DETAILS = [
   { name: "ערד", type: "city", lat: 31.2500, lng: 34.8000, minZoom: 2 },
   { name: "מצפה רמון", type: "city", lat: 31.1000, lng: 35.0500, minZoom: 2 },
 
-  // פארקים וגינות
-  { name: "פארק הפרפרים", type: "park", lat: 32.8000, lng: 34.9950, minZoom: 2 },
-  { name: "גן הציפורים", type: "park", lat: 32.0900, lng: 34.7900, minZoom: 2 },
-  { name: "פארק השלום", type: "park", lat: 31.7840, lng: 35.2350, minZoom: 2 },
-  { name: "גן הוורדים", type: "park", lat: 32.7000, lng: 35.1000, minZoom: 3 },
-  { name: "פארק האגם", type: "park", lat: 31.5000, lng: 34.9000, minZoom: 3 },
+  // פארקים וגינות — מפוזרים על פני כל המפה
+  { name: "פארק הפרפרים", type: "park", lat: 32.9300, lng: 35.1500, minZoom: 2 },
+  { name: "גן הציפורים", type: "park", lat: 31.9500, lng: 34.9000, minZoom: 2 },
+  { name: "פארק השלום", type: "park", lat: 31.6000, lng: 35.0000, minZoom: 2 },
+  { name: "גן הוורדים", type: "park", lat: 32.6500, lng: 35.2500, minZoom: 3 },
+  { name: "פארק האגם", type: "park", lat: 30.8500, lng: 34.9500, minZoom: 3 },
 
-  // מתקנים בגינה
-  { name: "מגלשת הילדים", type: "facility", lat: 32.8010, lng: 34.9960, minZoom: 4 },
-  { name: "נדנדות", type: "facility", lat: 32.0910, lng: 34.7910, minZoom: 4 },
-  { name: "מתקן טיפוס", type: "facility", lat: 31.7850, lng: 35.2360, minZoom: 4 },
-  { name: "מזרקת המים", type: "facility", lat: 32.7010, lng: 35.1010, minZoom: 4 },
-  { name: "שולחנות פיקניק", type: "facility", lat: 31.5010, lng: 34.9010, minZoom: 4 },
-  { name: "ספסלי ישיבה", type: "facility", lat: 32.8020, lng: 34.9970, minZoom: 5 },
-  { name: "מתקן כושר", type: "facility", lat: 32.0920, lng: 34.7920, minZoom: 5 },
+  // מתקנים בגינה — ליד הפארקים, מפוזרים
+  { name: "מגלשת הילדים", type: "facility", lat: 32.9380, lng: 35.1580, minZoom: 4 },
+  { name: "נדנדות", type: "facility", lat: 31.9580, lng: 34.9080, minZoom: 4 },
+  { name: "מתקן טיפוס", type: "facility", lat: 31.6080, lng: 35.0080, minZoom: 4 },
+  { name: "מזרקת המים", type: "facility", lat: 32.6580, lng: 35.2580, minZoom: 4 },
+  { name: "שולחנות פיקניק", type: "facility", lat: 30.8580, lng: 34.9580, minZoom: 4 },
+  { name: "ספסלי ישיבה", type: "facility", lat: 32.9450, lng: 35.1650, minZoom: 5 },
+  { name: "מתקן כושר", type: "facility", lat: 31.9650, lng: 34.9150, minZoom: 5 },
 
-  // חנויות
-  { name: "חנות המאפים", type: "shop", lat: 32.7950, lng: 34.9900, minZoom: 4 },
-  { name: "מכולת השכונה", type: "shop", lat: 32.0860, lng: 34.7820, minZoom: 4 },
-  { name: "חנות הספרים", type: "shop", lat: 31.7690, lng: 35.2140, minZoom: 4 },
-  { name: "חנות הפירות", type: "shop", lat: 29.5580, lng: 34.9520, minZoom: 4 },
-  { name: "בית הקפה", type: "shop", lat: 32.9650, lng: 35.4965, minZoom: 4 },
-  { name: "חנות הצעצועים", type: "shop", lat: 32.5010, lng: 34.9010, minZoom: 5 },
-  { name: "חנות הספורט", type: "shop", lat: 31.2510, lng: 34.8010, minZoom: 5 },
+  // חנויות — מפוזרות על פני המפה
+  { name: "חנות המאפים", type: "shop", lat: 32.5500, lng: 35.3000, minZoom: 4 },
+  { name: "מכולת השכונה", type: "shop", lat: 31.4000, lng: 34.9000, minZoom: 4 },
+  { name: "חנות הספרים", type: "shop", lat: 32.2000, lng: 34.9500, minZoom: 4 },
+  { name: "חנות הפירות", type: "shop", lat: 30.6000, lng: 34.8500, minZoom: 4 },
+  { name: "בית הקפה", type: "shop", lat: 32.8500, lng: 35.3500, minZoom: 4 },
+  { name: "חנות הצעצועים", type: "shop", lat: 31.7000, lng: 35.4000, minZoom: 5 },
+  { name: "חנות הספורט", type: "shop", lat: 30.2000, lng: 35.0000, minZoom: 5 },
 
   // כלי שיט — כולם בים (מערבית לקו החוף)
   { name: "סירת משוטים", type: "boat", lat: 32.8200, lng: 34.9300, minZoom: 3 },
@@ -148,7 +148,7 @@ const DETAILS = [
   { name: "נמל הדייגים", type: "port", lat: 32.8300, lng: 34.9500, minZoom: 3 },
   { name: "נמל התיירות", type: "port", lat: 31.8000, lng: 34.6000, minZoom: 3 },
 
-  // ציוני דרך
+  // ציוני דרך — מפוזרים
   { name: "מגדל התצפית", type: "landmark", lat: 31.7760, lng: 35.2240, minZoom: 3 },
   { name: "הטיילת", type: "landmark", lat: 32.9760, lng: 35.5100, minZoom: 3 },
   { name: "גשר האבן", type: "landmark", lat: 32.7000, lng: 35.3000, minZoom: 4 },
