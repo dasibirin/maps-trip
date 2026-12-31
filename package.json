@@ -1,0 +1,17 @@
+{
+  "name": "trip-maps",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static web app for trip maps and ideas (Hebrew, RTL)",
+  "scripts": {
+    "start": "npx --yes serve -l 4173 .",
+    "preview": "npx --yes serve -l 4173 .",
+    "lint": "node scripts/check.js",
+    "test": "node scripts/check.js",
+    "build": "node scripts/check.js && node scripts/build.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

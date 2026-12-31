@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מפות ורעיונות לטיולים</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1>מפות ורעיונות לטיולים</h1>
+      <p class="subtitle">טקסט לדוגמה</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- סרגל סינון -->
+    <aside class="sidebar">
+      <div class="panel">
+        <h2>חיפוש</h2>
+        <input id="search" type="search" placeholder="[תיאור]" aria-label="[תיאור]" />
+
+        <h2>סוג</h2>
+        <div class="chips" id="filter-kind" role="group" aria-label="[תיאור]"></div>
+
+        <h2>אזור</h2>
+        <select id="filter-area" aria-label="[תיאור]">
+          <option value="">הכל</option>
+        </select>
+
+        <h2>רמת קושי</h2>
+        <select id="filter-level" aria-label="[תיאור]">
+          <option value="">הכל</option>
+        </select>
+
+        <h2>משך</h2>
+        <select id="filter-duration" aria-label="[תיאור]">
+          <option value="">הכל</option>
+        </select>
+
+        <button id="reset" class="btn-secondary" type="button">איפוס</button>
+      </div>
+
+      <div class="panel">
+        <h2>רשימת טיולים <span id="count" class="count"></span></h2>
+        <ul id="trip-list" class="trip-list"></ul>
+        <p id="empty-state" class="empty-state" hidden>טקסט לדוגמה</p>
+      </div>
+    </aside>
+
+    <!-- אזור המפה והפרטים -->
+    <section class="content">
+      <div class="map-wrap">
+        <div id="map" role="application" aria-label="[תיאור]"></div>
+        <div class="map-legend">
+          <span><i class="dot" style="background:#2f6f4e"></i>טקסט לדוגמה</span>
+          <span><i class="line"></i>טקסט לדוגמה</span>
+        </div>
+      </div>
+
+      <div id="trip-details" class="panel details" hidden>
+        <div class="details-head">
+          <h2 id="detail-title"></h2>
+          <span id="detail-kind-badge" class="badge"></span>
+        </div>
+        <p id="detail-description"></p>
+        <dl class="meta">
+          <div><dt>אזור</dt><dd id="detail-area"></dd></div>
+          <div><dt>קושי</dt><dd id="detail-level"></dd></div>
+          <div><dt>משך</dt><dd id="detail-duration"></dd></div>
+          <div><dt>אורך</dt><dd id="detail-distance"></dd></div>
+          <div><dt>זמן משוער</dt><dd id="detail-time"></dd></div>
+          <div><dt>נקודות</dt><dd id="detail-points-count"></dd></div>
+        </dl>
+        <h3>נקודות במסלול</h3>
+        <ol id="detail-points" class="points"></ol>
+        <h3>רעיונות נוספים</h3>
+        <ul id="detail-ideas" class="ideas"></ul>
+        <button id="close-details" class="btn-secondary" type="button">סגירה</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>טקסט לדוגמה</p>
+  </footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
