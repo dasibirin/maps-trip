@@ -102,14 +102,14 @@ const MAX_ZOOM = 12;
 // type: city | park | facility | shop | boat | landmark | port
 const DETAILS = [
   // ערים
-  { name: "עיר 1", type: "city", lat: 32.7940, lng: 34.9896, minZoom: 1 },
-  { name: "עיר 2", type: "city", lat: 32.0853, lng: 34.7818, minZoom: 1 },
-  { name: "עיר 3", type: "city", lat: 31.7683, lng: 35.2137, minZoom: 1 },
-  { name: "עיר 4", type: "city", lat: 29.5577, lng: 34.9519, minZoom: 1 },
-  { name: "עיר 5", type: "city", lat: 32.9646, lng: 35.4960, minZoom: 1 },
-  { name: "עיר 6", type: "city", lat: 32.5000, lng: 34.9000, minZoom: 2 },
-  { name: "עיר 7", type: "city", lat: 31.2500, lng: 34.8000, minZoom: 2 },
-  { name: "עיר 8", type: "city", lat: 31.1000, lng: 35.0500, minZoom: 2 },
+  { name: "חיפה", type: "city", lat: 32.7940, lng: 34.9896, minZoom: 1 },
+  { name: "תל אביב", type: "city", lat: 32.0853, lng: 34.7818, minZoom: 1 },
+  { name: "ירושלים", type: "city", lat: 31.7683, lng: 35.2137, minZoom: 1 },
+  { name: "אילת", type: "city", lat: 29.5577, lng: 34.9519, minZoom: 1 },
+  { name: "טבריה", type: "city", lat: 32.9646, lng: 35.4960, minZoom: 1 },
+  { name: "באר שבע", type: "city", lat: 32.5000, lng: 34.9000, minZoom: 2 },
+  { name: "ערד", type: "city", lat: 31.2500, lng: 34.8000, minZoom: 2 },
+  { name: "מצפה רמון", type: "city", lat: 31.1000, lng: 35.0500, minZoom: 2 },
 
   // פארקים וגינות
   { name: "פארק הפרפרים", type: "park", lat: 32.8000, lng: 34.9950, minZoom: 2 },
