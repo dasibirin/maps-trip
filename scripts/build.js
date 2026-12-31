@@ -17,18 +17,7 @@ function copyFile(rel) {
   writeFileSync(dest, readFileSync(src));
 }
 
-const files = [
-  "index.html",
-  "styles.css",
-  "app.js",
-  "vendor/leaflet/leaflet.js",
-  "vendor/leaflet/leaflet.css",
-  "vendor/leaflet/images/marker-icon.png",
-  "vendor/leaflet/images/marker-icon-2x.png",
-  "vendor/leaflet/images/marker-shadow.png",
-  "vendor/leaflet/images/layers.png",
-  "vendor/leaflet/images/layers-2x.png",
-];
+const files = ["index.html", "styles.css", "app.js"];
 
 for (const file of files) {
   if (!existsSync(resolve(root, file))) {

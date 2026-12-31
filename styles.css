@@ -191,52 +191,8 @@ select:focus {
 #map {
   display: block;
   width: 100%;
-  height: 520px;
+  height: auto;
   background: #fbfcfa;
-  z-index: 1;
-}
-
-/* תוויות על המפה (Leaflet divIcon) */
-.point-number {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.point-number span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #1f2a24;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.map-label-wrap {
-  display: flex;
-  justify-content: center;
-}
-
-.map-label {
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 2px 8px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink);
-  white-space: nowrap;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
-}
-
-.leaflet-container {
-  font-family: inherit;
-  direction: ltr;
 }
 
 .map-legend {
@@ -272,6 +228,55 @@ select:focus {
   vertical-align: middle;
 }
 
+.map-controls {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 2;
+}
+
+.map-controls button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: background 0.15s ease;
+}
+
+.map-controls button:hover { background: var(--accent-soft); }
+
+#map { cursor: grab; }
+
+#map.dragging { cursor: grabbing; }
+
+.point-number {
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: #1f2a24;
+  stroke-width: 2px;
+}
+
+.detail { cursor: default; }
+
+.detail-label {
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+  direction: rtl;
+  unicode-bidi: plaintext;
+}
+
 .marker {
   cursor: pointer;
   transition: r 0.15s ease;
@@ -287,6 +292,7 @@ select:focus {
   stroke-linejoin: round;
   stroke-dasharray: 6 6;
   opacity: 0.85;
+  cursor: pointer;
 }
 
 .map-label {

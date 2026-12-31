@@ -5,19 +5,12 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const required = [
-  "index.html",
-  "styles.css",
-  "app.js",
-  "vendor/leaflet/leaflet.js",
-  "vendor/leaflet/leaflet.css",
-];
+const required = ["index.html", "styles.css", "app.js"];
 
 let failed = false;
 
 for (const file of required) {
-  const full = resolve(root, file);
-  if (!existsSync(full)) {
+  if (!existsSync(resolve(root, file))) {
     console.error(`חסר קובץ: ${file}`);
     failed = true;
   }

@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>מפות ורעיונות לטיולים</title>
-  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -53,10 +52,54 @@
     <!-- אזור המפה והפרטים -->
     <section class="content">
       <div class="map-wrap">
-        <div id="map" role="application" aria-label="[תיאור]"></div>
+        <svg id="map" viewBox="0 0 800 500" role="img" aria-label="[תיאור]">
+          <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e3e8ef" stroke-width="1" />
+            </pattern>
+          </defs>
+
+          <!-- רקע קבוע -->
+          <rect width="800" height="500" fill="#fbfcfa" />
+          <rect width="800" height="500" fill="url(#grid)" />
+
+          <!-- אזור המפה שמזיזים ומגדילים -->
+          <g id="viewport">
+            <!-- ים -->
+            <rect x="0" y="0" width="800" height="500" fill="#dcecf7" />
+            <!-- יבשה (קו חוף סכמטי) -->
+            <path
+              d="M 800 0 L 800 500 L 500 500 L 470 470 L 430 450 L 400 420 L 380 390 L 340 360 L 300 340 L 250 320 L 210 290 L 180 250 L 160 210 L 140 170 L 120 130 L 100 90 L 80 50 L 60 0 Z"
+              fill="#eef3e6"
+              stroke="#b9c9a8"
+              stroke-width="1.5"
+            />
+            <!-- נהר סכמטי -->
+            <path
+              d="M 300 340 L 330 300 L 360 260 L 380 220 L 400 180 L 430 140 L 460 100 L 490 60 L 520 20"
+              fill="none"
+              stroke="#9ec5e0"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+
+            <g id="detail-layer"></g>
+            <g id="routes-layer"></g>
+            <g id="markers-layer"></g>
+            <g id="labels-layer"></g>
+          </g>
+        </svg>
+
+        <div class="map-controls no-drag">
+          <button id="zoom-in" type="button" title="הגדלה" aria-label="הגדלה">+</button>
+          <button id="zoom-out" type="button" title="הקטנה" aria-label="הקטנה">−</button>
+          <button id="zoom-reset" type="button" title="איפוס תצוגה" aria-label="איפוס תצוגה">⟲</button>
+        </div>
+
         <div class="map-legend">
           <span><i class="dot" style="background:#2f6f4e"></i>טקסט לדוגמה</span>
           <span><i class="line"></i>טקסט לדוגמה</span>
+          <span><i class="dot" style="background:#dcecf7"></i>טקסט לדוגמה</span>
         </div>
       </div>
 
@@ -87,7 +130,6 @@
     <p>טקסט לדוגמה</p>
   </footer>
 
-  <script src="vendor/leaflet/leaflet.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

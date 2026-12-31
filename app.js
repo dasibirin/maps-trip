@@ -1,6 +1,8 @@
-// נתוני דמה — כל הטקסטים הם טקסטי דוגמה בלבד
-// קואורדינטות הן [קו רוחב, קו אורך] (lat, lng) ומשמשות להצגה על מפה אמיתית.
-// אורך המסלול מחושב לפי מרחק גיאוגרפי (Haversine) בין הנקודות.
+// נתוני דמה — כל הטקסטים הם טקסטי דוגמה בלבד.
+// המפה היא מפה סכמטית מקומית (SVG) — ללא תלות באינטרנט או בשרתי אריחים.
+// קואורדינטות אמיתיות [lat, lng] מומרות למיקום על המפה באמצעות הקרנה ליניארית.
+// ניתן להגדיל/להקטין את המפה (גלגלת עכשיו, כפתורי +/-, לחיצה כפולה) ולגרור אותה.
+// ככל שמגדילים — מופיעים פרטים נוספים: ערים, מתקנים, חנויות, כלי שיט וכו'.
 
 const TRIPS = [
   {
@@ -87,8 +89,83 @@ const TRIPS = [
 ];
 
 const KINDS = ["פארק", "אטרקציה", "מסלול"];
-const ISRAEL_CENTER = [31.5, 34.95];
-const ISRAEL_ZOOM = 8;
+
+// גבולות המפה הסכמטית (מסגרת גיאוגרפית של אזור ישראל)
+const MAP_BOUNDS = { north: 33.4, south: 29.4, west: 34.2, east: 35.9 };
+const MAP_W = 800;
+const MAP_H = 500;
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 12;
+
+// ---------- שכבת פרטי המפה (מופיעה לפי רמת זום) ----------
+// minZoom = הזום המינימלי שבו הפריט מוצג.
+// type: city | park | facility | shop | boat | landmark | port
+const DETAILS = [
+  // ערים
+  { name: "עיר 1", type: "city", lat: 32.7940, lng: 34.9896, minZoom: 1 },
+  { name: "עיר 2", type: "city", lat: 32.0853, lng: 34.7818, minZoom: 1 },
+  { name: "עיר 3", type: "city", lat: 31.7683, lng: 35.2137, minZoom: 1 },
+  { name: "עיר 4", type: "city", lat: 29.5577, lng: 34.9519, minZoom: 1 },
+  { name: "עיר 5", type: "city", lat: 32.9646, lng: 35.4960, minZoom: 1 },
+  { name: "עיר 6", type: "city", lat: 32.5000, lng: 34.9000, minZoom: 2 },
+  { name: "עיר 7", type: "city", lat: 31.2500, lng: 34.8000, minZoom: 2 },
+  { name: "עיר 8", type: "city", lat: 31.1000, lng: 35.0500, minZoom: 2 },
+
+  // פארקים וגינות
+  { name: "פארק הפרפרים", type: "park", lat: 32.8000, lng: 34.9950, minZoom: 2 },
+  { name: "גן הציפורים", type: "park", lat: 32.0900, lng: 34.7900, minZoom: 2 },
+  { name: "פארק השלום", type: "park", lat: 31.7840, lng: 35.2350, minZoom: 2 },
+  { name: "גן הוורדים", type: "park", lat: 32.7000, lng: 35.1000, minZoom: 3 },
+  { name: "פארק האגם", type: "park", lat: 31.5000, lng: 34.9000, minZoom: 3 },
+
+  // מתקנים בגינה
+  { name: "מגלשת הילדים", type: "facility", lat: 32.8010, lng: 34.9960, minZoom: 4 },
+  { name: "נדנדות", type: "facility", lat: 32.0910, lng: 34.7910, minZoom: 4 },
+  { name: "מתקן טיפוס", type: "facility", lat: 31.7850, lng: 35.2360, minZoom: 4 },
+  { name: "מזרקת המים", type: "facility", lat: 32.7010, lng: 35.1010, minZoom: 4 },
+  { name: "שולחנות פיקניק", type: "facility", lat: 31.5010, lng: 34.9010, minZoom: 4 },
+  { name: "ספסלי ישיבה", type: "facility", lat: 32.8020, lng: 34.9970, minZoom: 5 },
+  { name: "מתקן כושר", type: "facility", lat: 32.0920, lng: 34.7920, minZoom: 5 },
+
+  // חנויות
+  { name: "חנות המאפים", type: "shop", lat: 32.7950, lng: 34.9900, minZoom: 4 },
+  { name: "מכולת השכונה", type: "shop", lat: 32.0860, lng: 34.7820, minZoom: 4 },
+  { name: "חנות הספרים", type: "shop", lat: 31.7690, lng: 35.2140, minZoom: 4 },
+  { name: "חנות הפירות", type: "shop", lat: 29.5580, lng: 34.9520, minZoom: 4 },
+  { name: "בית הקפה", type: "shop", lat: 32.9650, lng: 35.4965, minZoom: 4 },
+  { name: "חנות הצעצועים", type: "shop", lat: 32.5010, lng: 34.9010, minZoom: 5 },
+  { name: "חנות הספורט", type: "shop", lat: 31.2510, lng: 34.8010, minZoom: 5 },
+
+  // כלי שיט
+  { name: "סירת משוטים", type: "boat", lat: 32.8200, lng: 34.9500, minZoom: 3 },
+  { name: "יאכטה", type: "boat", lat: 32.1500, lng: 34.7000, minZoom: 3 },
+  { name: "סירת מנוע", type: "boat", lat: 31.8000, lng: 34.6000, minZoom: 3 },
+  { name: "סירת דיג", type: "boat", lat: 29.6000, lng: 34.8000, minZoom: 3 },
+  { name: "מפרשית", type: "boat", lat: 32.4000, lng: 34.7500, minZoom: 4 },
+  { name: "רפסודה", type: "boat", lat: 31.4000, lng: 34.5500, minZoom: 4 },
+
+  // נמלים
+  { name: "נמל הדייגים", type: "port", lat: 32.8300, lng: 34.9700, minZoom: 3 },
+  { name: "נמל התיירות", type: "port", lat: 31.8000, lng: 34.6500, minZoom: 3 },
+
+  // ציוני דרך
+  { name: "מגדל התצפית", type: "landmark", lat: 31.7760, lng: 35.2240, minZoom: 3 },
+  { name: "הטיילת", type: "landmark", lat: 32.9760, lng: 35.5100, minZoom: 3 },
+  { name: "גשר האבן", type: "landmark", lat: 32.7000, lng: 35.3000, minZoom: 4 },
+  { name: "מצפה הכוכבים", type: "landmark", lat: 31.3000, lng: 34.9000, minZoom: 4 },
+];
+
+const DETAIL_STYLE = {
+  city: { color: "#1f2a24", size: 7, label: true, labelSize: 13, fontWeight: 700 },
+  park: { color: "#4c9a5e", size: 6, label: true, labelSize: 11, fontWeight: 600 },
+  facility: { color: "#c98a2b", size: 4, label: true, labelSize: 10, fontWeight: 500 },
+  shop: { color: "#b04a6e", size: 4, label: true, labelSize: 10, fontWeight: 500 },
+  boat: { color: "#2b6fa8", size: 5, label: true, labelSize: 10, fontWeight: 500 },
+  port: { color: "#1b4f7a", size: 6, label: true, labelSize: 11, fontWeight: 600 },
+  landmark: { color: "#7a5a2b", size: 5, label: true, labelSize: 10, fontWeight: 500 },
+};
+
+const SVG_NS = "http://www.w3.org/2000/svg";
 
 const state = {
   search: "",
@@ -97,123 +174,28 @@ const state = {
   level: "",
   duration: "",
   selectedId: null,
+  zoom: 1,
+  panX: 0,
+  panY: 0,
 };
 
 const $ = (sel) => document.querySelector(sel);
 
+const svg = $("#map");
+const viewport = $("#viewport");
+const markersLayer = $("#markers-layer");
+const routesLayer = $("#routes-layer");
+const labelsLayer = $("#labels-layer");
+const detailLayer = $("#detail-layer");
 const tripList = $("#trip-list");
 const emptyState = $("#empty-state");
 const details = $("#trip-details");
 
-// ---------- מפה (Leaflet) ----------
-let map;
-let layers = {
-  routes: null,
-  markers: null,
-};
-
-function initMap() {
-  if (typeof L === "undefined") {
-    // אם Leaflet לא נטען (למשל ללא אינטרנט וה־vendor חסר) — מציגים הודעה
-    const el = $("#map");
-    el.innerHTML = '<p class="empty-state">טקסט לדוגמה</p>';
-    return;
-  }
-
-  map = L.map("map", {
-    center: ISRAEL_CENTER,
-    zoom: ISRAEL_ZOOM,
-    scrollWheelZoom: true,
-  });
-
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
-    attribution: "&copy; OpenStreetMap contributors",
-  }).addTo(map);
-
-  layers.routes = L.layerGroup().addTo(map);
-  layers.markers = L.layerGroup().addTo(map);
-}
-
-function clearMapLayers() {
-  if (!map) return;
-  layers.routes.clearLayers();
-  layers.markers.clearLayers();
-}
-
-function renderMap(trips) {
-  if (!map) return;
-  clearMapLayers();
-
-  trips.forEach((trip) => {
-    const isSelected = trip.id === state.selectedId;
-    const latlngs = trip.points.map((p) => [p.lat, p.lng]);
-
-    const line = L.polyline(latlngs, {
-      color: "#2f6f4e",
-      weight: isSelected ? 5 : 2,
-      opacity: isSelected ? 1 : 0.35,
-      dashArray: isSelected ? null : "6 6",
-    });
-    line.on("click", () => selectTrip(trip.id));
-    layers.routes.addLayer(line);
-
-    trip.points.forEach((point, index) => {
-      const marker = L.circleMarker([point.lat, point.lng], {
-        radius: isSelected ? 10 : 7,
-        color: "#ffffff",
-        weight: 2,
-        fillColor: isSelected ? "#2f6f4e" : "#8fb3a0",
-        fillOpacity: 1,
-      });
-      marker.bindTooltip(`${trip.name} — ${point.label}`);
-      marker.on("click", () => selectTrip(trip.id));
-      layers.markers.addLayer(marker);
-
-      if (isSelected) {
-        const num = L.marker([point.lat, point.lng], {
-          icon: L.divIcon({
-            className: "point-number",
-            html: `<span>${index + 1}</span>`,
-            iconSize: [18, 18],
-            iconAnchor: [9, 9],
-          }),
-          interactive: false,
-        });
-        layers.markers.addLayer(num);
-      }
-    });
-
-    if (isSelected && latlngs.length) {
-      const first = latlngs[0];
-      const label = L.marker(first, {
-        icon: L.divIcon({
-          className: "map-label-wrap",
-          html: `<span class="map-label">${trip.name}</span>`,
-          iconSize: [120, 24],
-          iconAnchor: [60, 34],
-        }),
-        interactive: false,
-      });
-      layers.markers.addLayer(label);
-    }
-  });
-}
-
-function fitToTrip(trip) {
-  if (!map || !trip) return;
-  const latlngs = trip.points.map((p) => [p.lat, p.lng]);
-  map.fitBounds(L.latLngBounds(latlngs), { padding: [40, 40], maxZoom: 15 });
-}
-
-function fitToTrips(trips) {
-  if (!map) return;
-  if (!trips.length) {
-    map.setView(ISRAEL_CENTER, ISRAEL_ZOOM);
-    return;
-  }
-  const all = trips.flatMap((t) => t.points.map((p) => [p.lat, p.lng]));
-  map.fitBounds(L.latLngBounds(all), { padding: [40, 40], maxZoom: 12 });
+// ---------- הקרנה: lat/lng -> קואורדינטות SVG ----------
+function project(lat, lng) {
+  const x = ((lng - MAP_BOUNDS.west) / (MAP_BOUNDS.east - MAP_BOUNDS.west)) * MAP_W;
+  const y = ((MAP_BOUNDS.north - lat) / (MAP_BOUNDS.north - MAP_BOUNDS.south)) * MAP_H;
+  return { x, y };
 }
 
 // ---------- חישוב אורך ----------
@@ -241,6 +223,220 @@ function computeDistanceKm(points) {
 TRIPS.forEach((trip) => {
   trip.distanceKm = computeDistanceKm(trip.points);
 });
+
+// ---------- מפה (SVG) ----------
+function createSvg(tag, attrs) {
+  const el = document.createElementNS(SVG_NS, tag);
+  Object.entries(attrs || {}).forEach(([k, v]) => el.setAttribute(k, v));
+  return el;
+}
+
+// ---------- שכבת פרטי המפה ----------
+function renderDetailsLayer() {
+  detailLayer.innerHTML = "";
+  const zoom = state.zoom;
+
+  DETAILS.forEach((item) => {
+    if (zoom < item.minZoom) return;
+    const style = DETAIL_STYLE[item.type] || DETAIL_STYLE.landmark;
+    const p = project(item.lat, item.lng);
+    const scale = 1 / zoom;
+
+    const g = createSvg("g", {
+      transform: `translate(${p.x} ${p.y}) scale(${scale})`,
+      class: `detail detail-${item.type}`,
+    });
+
+    const dot = createSvg("circle", {
+      r: style.size,
+      fill: style.color,
+      stroke: "#fff",
+      "stroke-width": 1.5,
+    });
+    g.appendChild(dot);
+
+    if (style.label) {
+      const text = createSvg("text", {
+        x: style.size + 4,
+        y: 4,
+        "font-size": style.labelSize,
+        "font-weight": style.fontWeight,
+        fill: style.color,
+        class: "detail-label",
+      });
+      text.textContent = item.name;
+      g.appendChild(text);
+    }
+
+    const title = createSvg("title");
+    title.textContent = item.name;
+    g.appendChild(title);
+
+    detailLayer.appendChild(g);
+  });
+}
+
+// ---------- זום ופאן ----------
+function applyTransform() {
+  viewport.setAttribute(
+    "transform",
+    `translate(${state.panX} ${state.panY}) scale(${state.zoom})`
+  );
+  // תוויות גדלות/קטנות עם הזום, אך נשארות קריאות
+  const labelScale = 1 / state.zoom;
+  labelsLayer.querySelectorAll("text").forEach((t) => {
+    t.setAttribute("transform", `scale(${labelScale})`);
+  });
+  renderDetailsLayer();
+}
+
+function clampPan() {
+  // מגבילים את ההזזה כך שהמפה לא "תברח" לגמרי מהמסך
+  const maxPan = 200 * state.zoom;
+  state.panX = Math.min(maxPan, Math.max(-maxPan, state.panX));
+  state.panY = Math.min(maxPan, Math.max(-maxPan, state.panY));
+}
+
+function zoomAt(factor, cx, cy) {
+  const oldZoom = state.zoom;
+  const newZoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, oldZoom * factor));
+  if (newZoom === oldZoom) return;
+  // שומרים על הנקודה שתחת הסמן במקומה
+  const k = newZoom / oldZoom;
+  state.panX = cx - (cx - state.panX) * k;
+  state.panY = cy - (cy - state.panY) * k;
+  state.zoom = newZoom;
+  clampPan();
+  applyTransform();
+}
+
+function resetView() {
+  state.zoom = 1;
+  state.panX = 0;
+  state.panY = 0;
+  applyTransform();
+}
+
+function svgPoint(evt) {
+  const rect = svg.getBoundingClientRect();
+  return {
+    x: ((evt.clientX - rect.left) / rect.width) * MAP_W,
+    y: ((evt.clientY - rect.top) / rect.height) * MAP_H,
+  };
+}
+
+function bindMapControls() {
+  svg.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const p = svgPoint(e);
+    const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+    zoomAt(factor, p.x, p.y);
+  }, { passive: false });
+
+  svg.addEventListener("dblclick", (e) => {
+    const p = svgPoint(e);
+    zoomAt(1.6, p.x, p.y);
+  });
+
+  // גרירה (פאן)
+  let dragging = false;
+  let last = null;
+  svg.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".no-drag")) return;
+    dragging = true;
+    last = svgPoint(e);
+    svg.setPointerCapture(e.pointerId);
+    svg.classList.add("dragging");
+  });
+  svg.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const p = svgPoint(e);
+    state.panX += p.x - last.x;
+    state.panY += p.y - last.y;
+    last = p;
+    clampPan();
+    applyTransform();
+  });
+  const endDrag = (e) => {
+    if (!dragging) return;
+    dragging = false;
+    svg.classList.remove("dragging");
+    if (e && e.pointerId !== undefined) svg.releasePointerCapture(e.pointerId);
+  };
+  svg.addEventListener("pointerup", endDrag);
+  svg.addEventListener("pointercancel", endDrag);
+
+  $("#zoom-in").addEventListener("click", () => zoomAt(1.4, MAP_W / 2, MAP_H / 2));
+  $("#zoom-out").addEventListener("click", () => zoomAt(1 / 1.4, MAP_W / 2, MAP_H / 2));
+  $("#zoom-reset").addEventListener("click", resetView);
+}
+
+function renderMap(trips) {
+  markersLayer.innerHTML = "";
+  routesLayer.innerHTML = "";
+  labelsLayer.innerHTML = "";
+
+  trips.forEach((trip) => {
+    const pts = trip.points.map((p) => project(p.lat, p.lng));
+    const isSelected = trip.id === state.selectedId;
+
+    const line = createSvg("polyline", {
+      points: pts.map((p) => `${p.x},${p.y}`).join(" "),
+      class: "route-line",
+      "stroke-width": isSelected ? 4 : 2,
+      opacity: isSelected ? 1 : 0.35,
+    });
+    line.addEventListener("click", () => selectTrip(trip.id));
+    routesLayer.appendChild(line);
+
+    pts.forEach((pt, index) => {
+      const marker = createSvg("circle", {
+        cx: pt.x,
+        cy: pt.y,
+        r: isSelected ? 11 : 8,
+        fill: isSelected ? "#2f6f4e" : "#8fb3a0",
+        stroke: "#fff",
+        "stroke-width": 2,
+        class: "marker no-drag",
+      });
+      const title = createSvg("title");
+      title.textContent = `${trip.name} — ${trip.points[index].label}`;
+      marker.appendChild(title);
+      marker.addEventListener("click", (e) => {
+        e.stopPropagation();
+        selectTrip(trip.id);
+      });
+      markersLayer.appendChild(marker);
+
+      if (isSelected) {
+        const num = createSvg("text", {
+          x: pt.x,
+          y: pt.y + 4,
+          "text-anchor": "middle",
+          "font-size": 11,
+          fill: "#fff",
+          "font-weight": "bold",
+          class: "point-number",
+        });
+        num.textContent = String(index + 1);
+        markersLayer.appendChild(num);
+      }
+    });
+
+    if (isSelected && pts.length) {
+      const label = createSvg("text", {
+        x: pts[0].x,
+        y: pts[0].y - 18,
+        "text-anchor": "middle",
+        class: "map-label",
+      });
+      label.textContent = trip.name;
+      labelsLayer.appendChild(label);
+    }
+  });
+
+  applyTransform();
+}
 
 // ---------- סינון ורשימה ----------
 function uniqueValues(key) {
@@ -356,8 +552,6 @@ function renderDetails(trip) {
 function selectTrip(id) {
   state.selectedId = state.selectedId === id ? null : id;
   render();
-  const trip = TRIPS.find((t) => t.id === state.selectedId);
-  if (trip) fitToTrip(trip);
 }
 
 function render() {
@@ -377,17 +571,14 @@ function bindEvents() {
   $("#filter-area").addEventListener("change", (e) => {
     state.area = e.target.value;
     render();
-    fitToTrips(getFilteredTrips());
   });
   $("#filter-level").addEventListener("change", (e) => {
     state.level = e.target.value;
     render();
-    fitToTrips(getFilteredTrips());
   });
   $("#filter-duration").addEventListener("change", (e) => {
     state.duration = e.target.value;
     render();
-    fitToTrips(getFilteredTrips());
   });
   $("#reset").addEventListener("click", () => {
     state.search = "";
@@ -402,17 +593,14 @@ function bindEvents() {
     $("#filter-duration").value = "";
     renderKindChips();
     render();
-    fitToTrips(getFilteredTrips());
   });
   $("#close-details").addEventListener("click", () => {
     state.selectedId = null;
     render();
-    fitToTrips(getFilteredTrips());
   });
 }
 
-initMap();
 initFilters();
 bindEvents();
+bindMapControls();
 render();
-fitToTrips(getFilteredTrips());
