@@ -291,10 +291,11 @@ function applyTransform() {
 }
 
 function clampPan() {
-  // מגבילים את ההזזה כך שהמפה לא "תברח" לגמרי מהמסך
-  const maxPan = 200 * state.zoom;
-  state.panX = Math.min(maxPan, Math.max(-maxPan, state.panX));
-  state.panY = Math.min(maxPan, Math.max(-maxPan, state.panY));
+  // מגבילים את ההזזה כך שהמפה תמיד מכסה את שטח התצוגה (0..MAP_W, 0..MAP_H)
+  const minX = MAP_W - MAP_W * state.zoom;
+  const minY = MAP_H - MAP_H * state.zoom;
+  state.panX = Math.min(0, Math.max(minX, state.panX));
+  state.panY = Math.min(0, Math.max(minY, state.panY));
 }
 
 function zoomAt(factor, cx, cy) {
